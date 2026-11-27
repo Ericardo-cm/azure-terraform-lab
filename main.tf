@@ -62,3 +62,23 @@ module "mi_private_endpoint"{
 
   depends_on = [module.mi_openai, module.mi_red_virtual]
 }
+
+#se llama al modulo de almacenamiento para crear la cuenta de almacenamiento y el contenedor
+module "storage"{
+  source = "./modules/storage_account"
+  nombre_storage = "stgdataragdev01" 
+  nombre_rg = "rg-laboratorio-modular-dev"
+  ubicacion = "eastus"
+
+    depends_on = [module.mi_grupo_recursos]
+}
+
+# 5. Azure AI Search (Motor de búsqueda vectorial para el RAG)
+module "mi_ai_search" {
+  source     = "./modules/ai_search"
+  nombre_ai  = "srch-rag-lab-dev-01" # Recuerda que debe ser único globalmente, en minúsculas y sin espacios
+  nombre_rg  = "rg-laboratorio-modular-dev"
+  ubicacion  = "eastus"
+
+  depends_on = [module.mi_grupo_recursos]
+}
